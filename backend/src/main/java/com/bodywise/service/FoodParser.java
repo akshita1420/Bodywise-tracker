@@ -26,6 +26,10 @@ public class FoodParser {
     private static final String UNIT = "(glass(?:es)?|cups?|bowls?|katori(?:s)?|plates?|pieces?|pcs?|nos?|tbsps?|tablespoons?|tsps?|teaspoons?|grams?|gms?|gm|g|ml|slices?|scoops?|servings?|handfuls?)";
     private static final Pattern LEAD = Pattern.compile("^" + NUM + "\\s*(?:x\\s*)?(?:" + UNIT + "\\b\\.?)?\\s*(?:of\\s+)?(.*)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern TRAIL = Pattern.compile("^(.*?)\\s*(?:x\\s*|\\(\\s*)" + NUM + "\\s*\\)?$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot)\\s+(?:and|&)\\s+(cheese|chips|crispy)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FOOTLONG = Pattern.compile("\\bfoot\\s?long\\b", Pattern.CASE_INSENSITIVE);
+    /** Two-word dishes whose second word is otherwise dropped as a serving word ("burrito bowl" is not a burrito). */
+    private static final Pattern KEEP_BOWL = Pattern.compile("\\b(burrito|mexican|poke)\\s+bowl\\b");
     private static final Pattern GRAMS_IN_UNIT = Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*(?:g|ml)\\b", Pattern.CASE_INSENSITIVE);
 
     private static final Set<String> STOP = Set.of("of", "a", "an", "the", "ki", "ka", "ke", "some", "fresh", "homemade",
@@ -51,6 +55,8 @@ public class FoodParser {
         if (text == null || text.isBlank()) return List.of();
         List<Food> catalog = foods.visibleTo(userId);
         List<Parsed> out = new ArrayList<>();
+        // dish names that contain "and" / "&" are one dish, not two
+        text = JOINED.matcher(text).replaceAll("$1 n $2");
         for (String part : SPLIT.split(text)) {
             String raw = part.trim().replaceAll("^[-•*\\s]+", "");
             if (raw.isEmpty()) continue;
@@ -77,6 +83,12 @@ public class FoodParser {
             }
         }
         name = name.replaceAll("\\(.*?\\)", " ").trim();
+        // Subway: a footlong is two 6 inch subs
+        Matcher foot = FOOTLONG.matcher(name);
+        if (foot.find()) {
+            number *= 2;
+            name = foot.replaceAll(" ").trim();
+        }
 
         Food best = null;
         double bestScore = 0;
@@ -183,6 +195,7 @@ public class FoodParser {
 
     static String normalize(String s) {
         String x = s.toLowerCase(Locale.ROOT).replaceAll("[^a-z\\s]", " ").replaceAll("\\s+", " ").trim();
+        x = KEEP_BOWL.matcher(x).replaceAll("$1bowl");
         StringBuilder sb = new StringBuilder();
         for (String t : x.split(" ")) {
             if (t.isEmpty()) continue;
