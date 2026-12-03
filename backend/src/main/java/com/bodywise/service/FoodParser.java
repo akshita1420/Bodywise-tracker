@@ -22,11 +22,14 @@ public class FoodParser {
     }
 
     private static final Pattern SPLIT = Pattern.compile("\\s*(?:,|;|\\n|\\+|&|\\band\\b)\\s*", Pattern.CASE_INSENSITIVE);
-    private static final String NUM = "(\\d+(?:\\.\\d+)?|\\d+/\\d+|½|¼|¾|half|one|two|three|four|five|six|seven|eight|nine|ten)";
-    private static final String UNIT = "(glass(?:es)?|cups?|bowls?|katori(?:s)?|plates?|pieces?|pcs?|nos?|tbsps?|tablespoons?|tsps?|teaspoons?|grams?|gms?|gm|g|ml|slices?|scoops?|servings?|handfuls?)";
+    private static final String NUM = "(\\d+(?:\\.\\d+)?|\\d+/\\d+|½|¼|¾|(?:half|one|two|three|four|five|six|seven|eight|nine|ten)\\b)";
+    private static final String UNIT = "(glass(?:es)?|cups?|bowls?|katori(?:s)?|plates?|pieces?|pcs?|nos?|tbsps?|tablespoons?|tsps?|teaspoons?|grams?|gms?|gm|g|ml|slices?|scoops?|servings?|handfuls?|packs?|packets?|pkts?)";
     private static final Pattern LEAD = Pattern.compile("^" + NUM + "\\s*(?:x\\s*)?(?:" + UNIT + "\\b\\.?)?\\s*(?:of\\s+)?(.*)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern TRAIL = Pattern.compile("^(.*?)\\s*(?:x\\s*|\\(\\s*)" + NUM + "\\s*\\)?$", Pattern.CASE_INSENSITIVE);
-    private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot)\\s+(?:and|&)\\s+(cheese|chips|crispy)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot|fruit|paul|cream|mason)\\s+(?:and|&|n)\\s+(cheese|chips|crispy|nut|nuts|mike|onion|co)\\b", Pattern.CASE_INSENSITIVE);
+    /** Brand names that would otherwise be cut by the splitter or read as a quantity ("5 star" is not 5 × star). */
+    private static final Pattern FIVE_STAR = Pattern.compile("\\b5\\s*star\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern M_AND_MS = Pattern.compile("\\bm\\s*(?:&|and|n)\\s*m['’]?s?\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern FOOTLONG = Pattern.compile("\\bfoot\\s?long\\b", Pattern.CASE_INSENSITIVE);
     /** Two-word dishes whose second word is otherwise dropped as a serving word ("burrito bowl" is not a burrito). */
     private static final Pattern KEEP_BOWL = Pattern.compile("\\b(burrito|mexican|poke)\\s+bowl\\b");
@@ -57,6 +60,8 @@ public class FoodParser {
         List<Parsed> out = new ArrayList<>();
         // dish names that contain "and" / "&" are one dish, not two
         text = JOINED.matcher(text).replaceAll("$1 n $2");
+        text = FIVE_STAR.matcher(text).replaceAll("fivestar");
+        text = M_AND_MS.matcher(text).replaceAll("mnms");
         for (String part : SPLIT.split(text)) {
             String raw = part.trim().replaceAll("^[-•*\\s]+", "");
             if (raw.isEmpty()) continue;
@@ -194,7 +199,8 @@ public class FoodParser {
     }
 
     static String normalize(String s) {
-        String x = s.toLowerCase(Locale.ROOT).replaceAll("[^a-z\\s]", " ").replaceAll("\\s+", " ").trim();
+        // apostrophes join the word: "lay's" = "lays", "haldiram's" = "haldirams"
+        String x = s.toLowerCase(Locale.ROOT).replaceAll("['’]", "").replaceAll("[^a-z\\s]", " ").replaceAll("\\s+", " ").trim();
         x = KEEP_BOWL.matcher(x).replaceAll("$1bowl");
         StringBuilder sb = new StringBuilder();
         for (String t : x.split(" ")) {
