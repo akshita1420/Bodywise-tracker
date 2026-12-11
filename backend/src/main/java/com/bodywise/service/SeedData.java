@@ -659,7 +659,7 @@ public class SeedData implements ApplicationRunner {
         f("Amul dark chocolate"             , "bar (40 g)"        ,  215,   3.0,  20.0,  14.0,  3.0, "amul dark"),
         f("Amul Fruit n Nut"                , "bar (40 g)"        ,  210,   3.5,  21.0,  13.0,  1.5, "amul fruit n nut chocolate"),
         f("Campco chocolate"                , "bar (25 g)"        ,  130,   1.8,  15.0,   7.0,  0.5, "campco"),
-        f("Paul n Mike dark chocolate"      , "2 squares (20 g)"  ,  110,   1.6,   9.0,   8.0,  2.0, "paul n mike, paul and mike, smoor dark chocolate, mason n co, artisan dark chocolate"),
+        f("Paul n Mike dark chocolate"      , "2 squares (20 g)"  ,  110,   1.6,   9.0,   8.0,  2.0, "paul n mike, paul and mike, smoor dark chocolate, mason n co, artisan dark chocolate, pascati, manam chocolate, bon fiction"),
         // --- chips
         f("Lay's chips"                     , "pack (50 g)"       ,  270,   3.4,  26.0,  17.5,  2.0, "lays, lays classic, lays salted, lays magic masala, magic masala, lays cream n onion, lays american style, potato chips, chips, wafers, potato wafers"),
         f("Uncle Chipps"                    , "pack (50 g)"       ,  270,   3.0,  28.0,  16.5,  2.0, "uncle chips"),
@@ -679,7 +679,36 @@ public class SeedData implements ApplicationRunner {
         f("Khatta meetha"                   , "30 g"              ,  160,   3.0,  16.0,   9.5,  1.5, "haldirams khatta meetha"),
         f("Navratan mixture"                , "30 g"              ,  165,   4.0,  14.0,  10.5,  2.0, "navratan, navrattan, haldirams navratan"),
         f("Masala peanuts"                  , "30 g"              ,  165,   6.0,  10.0,  11.5,  2.0, "coated peanuts, haldirams peanuts, masala coated peanuts"),
-        f("Murukku"                         , "piece (15 g)"      ,   75,   1.3,   8.0,   4.0,  0.5, "chakli, chakri")
+        f("Murukku"                         , "piece (15 g)"      ,   75,   1.3,   8.0,   4.0,  0.5, "chakli, chakri"),
+        // --- Choco Pie & chocolate snacks (Lotte, Cadbury, ITC, Britannia, Parle, Unibic)
+        f("Choco Pie"                       , "piece (28 g)"      ,  120,   1.3,  17.0,   5.2,  0.3, "chocopie, lotte choco pie, choco pies"),
+        f("Cadbury Choco Bakes"             , "piece (12.5 g)"    ,   62,   0.8,   8.0,   3.0,  0.3, "choco bakes, chocobakes"),
+        f("Cadbury Nutties"                 , "pack (30 g)"       ,  150,   2.6,  18.0,   7.5,  0.8, "nutties"),
+        f("Cadbury Shots"                   , "pack (18 g)"       ,   90,   1.0,  13.0,   3.8,  0.2, "shots"),
+        f("Cadbury Choclairs"               , "piece (5.5 g)"     ,   25,   0.2,   3.8,   1.0,  0.0, "choclairs, choclairs gold"),
+        f("Dark Fantasy Choco Fills"        , "piece (12.5 g)"    ,   63,   0.7,   8.0,   3.2,  0.3, "dark fantasy, choco fills, sunfeast dark fantasy"),
+        f("Hide n Seek"                     , "piece (4 g)"       ,   20,   0.3,   2.7,   0.9,  0.1, "parle hide n seek, hide and seek"),
+        f("Good Day biscuit"                , "piece (7.5 g)"     ,   37,   0.5,   4.8,   1.8,  0.1, "good day, britannia good day, good day choco chip, good day cashew"),
+        f("Unibic cookie"                   , "piece (9 g)"       ,   45,   0.5,   6.0,   2.2,  0.2, "unibic, unibic cookies, unibic choco chip"),
+        f("Parle-G"                         , "piece (4.6 g)"     ,   22,   0.3,   3.5,   0.6,  0.1, "parle g, parleg, glucose biscuit"),
+        f("Britannia cake"                  , "slice (25 g)"      ,  100,   1.5,  13.0,   4.5,  0.3, "winkies, gobbles, britannia fruit cake, britannia chocolate cake, packaged cake"),
+        // --- Indian craft chocolate
+        f("Fabelle chocolate"               , "2 squares (20 g)"  ,  110,   1.5,   9.0,   8.0,  2.0, "fabelle, itc fabelle, fabelle dark"),
+        f("Amul 90% dark chocolate"         , "2 squares (20 g)"  ,  120,   2.0,   4.0,  10.5,  3.0, "amul 90, amul bitter chocolate, amul 90 dark"),
+        // --- toffees & candies (Parle, Lotte, DS, Perfetti, Ravalgaon)
+        f("Melody toffee"                   , "piece (4 g)"       ,   18,   0.1,   3.2,   0.6,  0.0, "melody, parle melody"),
+        f("Kismi bar"                       , "piece (6.5 g)"     ,   28,   0.1,   5.5,   0.6,  0.0, "kismi, parle kismi"),
+        f("Coffee Bite"                     , "piece (4 g)"       ,   18,   0.1,   3.3,   0.5,  0.0, "lotte coffee bite"),
+        f("Mango Bite"                      , "piece (4 g)"       ,   16,   0.0,   3.9,   0.0,  0.0, "parle mango bite"),
+        f("Pulse candy"                     , "piece (4 g)"       ,   15,   0.0,   3.9,   0.0,  0.0, "pulse, kachcha aam pulse"),
+        f("Pan Pasand"                      , "piece (4 g)"       ,   16,   0.0,   3.9,   0.1,  0.0, "ravalgaon pan pasand, paan pasand"),
+        f("Alpenliebe"                      , "piece (4 g)"       ,   17,   0.0,   3.8,   0.2,  0.0, "alpenliebe lollipop"),
+        f("Chewing gum"                     , "piece"             ,    5,   0.0,   1.5,   0.0,  0.0, "gum, center fresh, centre fresh, boomer, happydent"),
+        // --- chocolate malt drinks (2 tsp powder; milk counted separately)
+        f("Bournvita"                       , "2 tsp (20 g)"      ,   77,   1.4,  17.0,   0.4,  0.5, "cadbury bournvita"),
+        f("Horlicks"                        , "2 tsp (27 g)"      ,  104,   2.9,  21.0,   0.9,  0.5, "chocolate horlicks"),
+        f("Boost"                           , "2 tsp (20 g)"      ,   76,   1.5,  16.5,   0.4,  0.5, ""),
+        f("Complan"                         , "2 tsp (33 g)"      ,  140,   6.0,  20.0,   4.0,  0.5, "chocolate complan")
     );
 
     @Override

@@ -26,7 +26,7 @@ public class FoodParser {
     private static final String UNIT = "(glass(?:es)?|cups?|bowls?|katori(?:s)?|plates?|pieces?|pcs?|nos?|tbsps?|tablespoons?|tsps?|teaspoons?|grams?|gms?|gm|g|ml|slices?|scoops?|servings?|handfuls?|packs?|packets?|pkts?)";
     private static final Pattern LEAD = Pattern.compile("^" + NUM + "\\s*(?:x\\s*)?(?:" + UNIT + "\\b\\.?)?\\s*(?:of\\s+)?(.*)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern TRAIL = Pattern.compile("^(.*?)\\s*(?:x\\s*|\\(\\s*)" + NUM + "\\s*\\)?$", Pattern.CASE_INSENSITIVE);
-    private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot|fruit|paul|cream|mason)\\s+(?:and|&|n)\\s+(cheese|chips|crispy|nut|nuts|mike|onion|co)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot|fruit|paul|cream|mason|hide)\\s+(?:and|&|n)\\s+(cheese|chips|crispy|nut|nuts|mike|onion|co|seek)\\b", Pattern.CASE_INSENSITIVE);
     /** Brand names that would otherwise be cut by the splitter or read as a quantity ("5 star" is not 5 × star). */
     private static final Pattern FIVE_STAR = Pattern.compile("\\b5\\s*star\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern M_AND_MS = Pattern.compile("\\bm\\s*(?:&|and|n)\\s*m['’]?s?\\b", Pattern.CASE_INSENSITIVE);
