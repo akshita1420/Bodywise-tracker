@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 # /api/* is proxied to the backend; the address is baked in at build time
 ARG BACKEND_URL=http://backend:8080
-ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1
+ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=1536
 RUN npm run build && npm prune --omit=dev
 
 # --- run it

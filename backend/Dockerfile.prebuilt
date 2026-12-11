@@ -1,0 +1,11 @@
+# Runs a jar that was already built elsewhere (deploy/deploy.sh builds it on the laptop and uploads it as backend/app.jar).
+# Used on the VPS so the server never runs Maven, which needs a lot of memory.
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY app.jar app.jar
+RUN mkdir -p /app/data
+# H2 database lives in /app/data (mounted as a volume by docker-compose)
+ENV DB_URL=jdbc:h2:file:/app/data/bodywise
+EXPOSE 8080
+# memory limits come from JAVA_TOOL_OPTIONS in docker-compose.yml
+ENTRYPOINT ["java", "-jar", "app.jar"]

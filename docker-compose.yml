@@ -1,11 +1,17 @@
 # Production: docker compose up -d --build   (settings in .env next to this file, see .env.example)
+# Memory is capped so Bodywise can share a small server with other apps.
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      # Dockerfile builds the jar inside Docker; Dockerfile.prebuilt runs a jar built elsewhere (see deploy/deploy.sh)
+      dockerfile: ${BACKEND_DOCKERFILE:-Dockerfile}
     restart: unless-stopped
     env_file: .env
     environment:
       DB_URL: jdbc:h2:file:/app/data/bodywise
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx320m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -Xss512k
+    mem_limit: 640m
     volumes:
       - ./data:/app/data
 
@@ -17,6 +23,8 @@ services:
     restart: unless-stopped
     environment:
       BACKEND_URL: http://backend:8080
+      NODE_OPTIONS: --max-old-space-size=192
+    mem_limit: 320m
     depends_on:
       - backend
     ports:

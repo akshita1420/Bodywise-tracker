@@ -25,3 +25,6 @@ Thumbs.db
 
 # server-side database folder used by docker-compose
 /data/
+
+# jar uploaded by deploy/deploy.sh
+backend/app.jar
