@@ -708,7 +708,33 @@ public class SeedData implements ApplicationRunner {
         f("Bournvita"                       , "2 tsp (20 g)"      ,   77,   1.4,  17.0,   0.4,  0.5, "cadbury bournvita"),
         f("Horlicks"                        , "2 tsp (27 g)"      ,  104,   2.9,  21.0,   0.9,  0.5, "chocolate horlicks"),
         f("Boost"                           , "2 tsp (20 g)"      ,   76,   1.5,  16.5,   0.4,  0.5, ""),
-        f("Complan"                         , "2 tsp (33 g)"      ,  140,   6.0,  20.0,   4.0,  0.5, "chocolate complan")
+        f("Complan"                         , "2 tsp (33 g)"      ,  140,   6.0,  20.0,   4.0,  0.5, "chocolate complan"),
+        // --- momos (more kinds; per piece)
+        f("Jhol momos (veg)"                , "piece with jhol"   ,   55,   1.6,   8.0,   2.0,  0.6, "jhol momo, jhol momos, veg jhol momo, veg jhol momos, momo jhol, soup momo, soupy momos"),
+        f("Jhol momos (chicken)"            , "piece with jhol"   ,   65,   3.5,   6.5,   2.8,  0.4, "chicken jhol momo, chicken jhol momos"),
+        f("Chilli momos"                    , "piece"             ,   70,   1.5,   9.0,   3.2,  0.5, "chilli momo, momo chilli, schezwan momos, c momo"),
+        f("Kurkure momos"                   , "piece"             ,   80,   1.8,   9.0,   4.0,  0.5, "kurkure momo, crispy momos, crunchy momos"),
+        f("Paneer momos"                    , "piece"             ,   55,   2.5,   5.5,   2.6,  0.3, "paneer momo"),
+        f("Cheese corn momos"               , "piece"             ,   55,   2.0,   6.0,   2.5,  0.4, "cheese corn momo, corn cheese momos, cheese momos"),
+        f("Pork momos"                      , "piece"             ,   60,   3.0,   5.0,   3.0,  0.2, "pork momo, buff momos, buff momo"),
+        f("Momo chutney"                    , "tbsp (15 g)"       ,   15,   0.4,   1.8,   0.8,  0.5, "momo sauce, red momo chutney, spicy momo chutney"),
+        // --- thukpa & Tibetan / Nepali
+        f("Veg thukpa"                      , "bowl (400 ml)"     ,  300,   8.0,  50.0,   7.0,  4.0, "thukpa, thupka, tibetan noodle soup, vegetable thukpa"),
+        f("Chicken thukpa"                  , "bowl (400 ml)"     ,  380,  22.0,  45.0,  11.0,  3.0, "chicken thupka"),
+        f("Egg thukpa"                      , "bowl (400 ml)"     ,  350,  15.0,  46.0,  11.0,  3.0, "egg thupka"),
+        f("Thenthuk"                        , "bowl (400 ml)"     ,  350,  12.0,  55.0,   8.0,  3.0, "then thuk, hand pulled noodle soup"),
+        f("Laphing"                         , "plate (150 g)"     ,  250,   4.0,  40.0,   8.0,  1.5, "laping, lafing"),
+        f("Sha phaley"                      , "piece"             ,  220,   9.0,  22.0,  10.0,  1.0, "shaphaley, shapale, shabhaley"),
+        f("Tingmo"                          , "piece (60 g)"      ,  150,   4.0,  28.0,   2.0,  1.0, "tibetan steamed bread, ting momo"),
+        f("Sel roti"                        , "piece (50 g)"      ,  180,   2.5,  28.0,   6.5,  0.5, "selroti"),
+        f("Wai Wai noodles"                 , "pack (75 g)"       ,  350,   7.0,  45.0,  16.0,  2.0, "wai wai, waiwai"),
+        f("Butter tea"                      , "cup"               ,  150,   1.5,   3.0,  15.0,  0.0, "po cha, tibetan tea, tibetan butter tea"),
+        f("Smoked pork with bamboo shoot"   , "bowl (150 g)"      ,  380,  20.0,   6.0,  31.0,  2.0, "naga pork, smoked pork, pork bamboo shoot, axone pork"),
+        // --- Indo-Chinese soups
+        f("Manchow soup"                    , "bowl (250 ml)"     ,  130,   3.0,  15.0,   6.0,  2.0, "manchow, veg manchow soup"),
+        f("Hot n sour soup"                 , "bowl (250 ml)"     ,  110,   4.0,  13.0,   4.0,  1.5, "hot and sour soup, hot sour soup, hot n sour"),
+        f("Wonton soup"                     , "bowl (250 ml)"     ,  180,  10.0,  20.0,   6.0,  1.0, "wanton soup"),
+        f("Fried wontons"                   , "piece"             ,   60,   2.5,   5.0,   3.5,  0.2, "wonton, wontons, fried wonton, chicken wonton")
     );
 
     @Override
