@@ -27,8 +27,8 @@ public class FoodParser {
     private static final Pattern LEAD = Pattern.compile("^" + NUM + "\\s*(?:x\\s*)?(?:" + UNIT + "\\b\\.?)?\\s*(?:of\\s+)?(.*)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern TRAIL = Pattern.compile("^(.*?)\\s*(?:x\\s*|\\(\\s*)" + NUM + "\\s*\\)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern JOINED = Pattern.compile("\\b(mac|macaroni|fish|hot|fruit|paul|cream|mason|hide)\\s+(?:and|&|n)\\s+(cheese|chips|crispy|nut|nuts|mike|onion|co|seek|sour)\\b", Pattern.CASE_INSENSITIVE);
-    /** Brand names that would otherwise be cut by the splitter or read as a quantity ("5 star" is not 5 × star). */
-    private static final Pattern FIVE_STAR = Pattern.compile("\\b5\\s*star\\b", Pattern.CASE_INSENSITIVE);
+    /** Names that the splitter, the quantity reader or the bracket removal would damage: digits, signs, "and", a leading "five" / "cup". */
+    private static final Pattern FRAGILE = Pattern.compile("[^\\p{L}\\s]|\\band\\b|^" + NUM + "|^" + UNIT + "\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern M_AND_MS = Pattern.compile("\\bm\\s*(?:&|and|n)\\s*m['’]?s?\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern FOOTLONG = Pattern.compile("\\bfoot\\s?long\\b", Pattern.CASE_INSENSITIVE);
     /** Two-word dishes whose second word is otherwise dropped as a serving word ("burrito bowl" is not a burrito). */
@@ -58,19 +58,78 @@ public class FoodParser {
         if (text == null || text.isBlank()) return List.of();
         List<Food> catalog = foods.visibleTo(userId);
         List<Parsed> out = new ArrayList<>();
+        List<Known> known = new ArrayList<>();
+        text = markKnownNames(text, catalog, userId, known);
         // dish names that contain "and" / "&" are one dish, not two
         text = JOINED.matcher(text).replaceAll("$1 n $2");
-        text = FIVE_STAR.matcher(text).replaceAll("fivestar");
         text = M_AND_MS.matcher(text).replaceAll("mnms");
         for (String part : SPLIT.split(text)) {
             String raw = part.trim().replaceAll("^[-•*\\s]+", "");
             if (raw.isEmpty()) continue;
-            out.add(parseOne(raw, catalog, userId));
+            out.add(parseOne(raw, catalog, userId, known));
         }
         return out;
     }
 
-    private Parsed parseOne(String raw, List<Food> catalog, Long userId) {
+    /** A food name found word for word in the text, and how it was typed. */
+    private record Known(String typed, Food food) {}
+
+    private record Phrase(String text, Food food) {}
+
+    private static String marker(int i) {
+        return "\uE000" + i + "\uE001";
+    }
+
+    /**
+     * Swaps fragile names typed in full ("Cadbury 5 Star", "Momos (veg, steamed)") for a marker, so the steps
+     * below can't cut them at a comma or read their digits as a quantity. Autocomplete fills in names like these.
+     */
+    private static String markKnownNames(String text, List<Food> catalog, Long userId, List<Known> known) {
+        List<Phrase> phrases = new ArrayList<>();
+        for (Food f : catalog) {
+            if (FRAGILE.matcher(f.name).find()) phrases.add(new Phrase(f.name.trim(), f));
+            if (f.aliases == null) continue;
+            for (String a : f.aliases.split(",")) {
+                if (!a.isBlank() && FRAGILE.matcher(a.trim()).find()) phrases.add(new Phrase(a.trim(), f));
+            }
+        }
+        // longest first; the user's own food wins when two have the same name
+        phrases.sort(Comparator.comparingInt((Phrase p) -> -p.text().length())
+                .thenComparing(p -> userId != null && userId.equals(p.food().userId) ? 0 : 1));
+
+        StringBuilder out = new StringBuilder();
+        int i = 0;
+        while (i < text.length()) {
+            Phrase hit = null;
+            if (i == 0 || !Character.isLetterOrDigit(text.charAt(i - 1))) {
+                for (Phrase p : phrases) {
+                    int end = i + p.text().length();
+                    if (text.regionMatches(true, i, p.text(), 0, p.text().length())
+                            && (end == text.length() || !Character.isLetterOrDigit(text.charAt(end)))) {
+                        hit = p;
+                        break;
+                    }
+                }
+            }
+            if (hit == null) {
+                out.append(text.charAt(i++));
+            } else {
+                int end = i + hit.text().length();
+                out.append(marker(known.size()));
+                known.add(new Known(text.substring(i, end), hit.food()));
+                i = end;
+            }
+        }
+        return out.toString();
+    }
+
+    private static String unmark(String s, List<Known> known) {
+        for (int i = 0; i < known.size(); i++) s = s.replace(marker(i), known.get(i).typed());
+        return s;
+    }
+
+    private Parsed parseOne(String marked, List<Food> catalog, Long userId, List<Known> known) {
+        String raw = marked;
         double number = 1;
         String unitWord = null;
         String name = raw;
@@ -87,7 +146,11 @@ public class FoodParser {
                 name = trail.group(1);
             }
         }
-        name = name.replaceAll("\\(.*?\\)", " ").trim();
+        raw = unmark(raw, known);
+        Food exact = null;
+        for (int i = 0; i < known.size(); i++) if (name.trim().equals(marker(i))) exact = known.get(i).food();
+        name = unmark(name, known);
+        if (exact == null) name = name.replaceAll("\\(.*?\\)", " ").trim();
         // Subway: a footlong is two 6 inch subs
         Matcher foot = FOOTLONG.matcher(name);
         if (foot.find()) {
@@ -95,10 +158,10 @@ public class FoodParser {
             name = foot.replaceAll(" ").trim();
         }
 
-        Food best = null;
-        double bestScore = 0;
+        Food best = exact;
+        double bestScore = exact != null ? 1 : 0;
         String q = normalize(name);
-        for (Food f : catalog) {
+        if (exact == null) for (Food f : catalog) {
             double s = score(q, f);
             // Prefer the user's own food when scores tie.
             if (s > bestScore || (s == bestScore && s > 0 && f.userId != null && userId.equals(f.userId))) {

@@ -42,7 +42,9 @@ export default function FoodTextarea({
   const query = fragment.slice(lead.length).trim();
 
   useEffect(() => {
-    if (!focused || query.length < 2 || query === dismissed) {
+    // A name just filled in can contain a comma ("Momos (veg, steamed)"); don't suggest for its second half.
+    const justFilled = dismissed !== "" && value.trimEnd().endsWith(dismissed);
+    if (!focused || query.length < 2 || justFilled) {
       setHits([]);
       return;
     }
@@ -57,7 +59,7 @@ export default function FoodTextarea({
         .catch(() => setHits([]));
     }, 150);
     return () => clearTimeout(t);
-  }, [query, focused, dismissed]);
+  }, [query, focused, dismissed, value]);
 
   function accept(f: FoodHit) {
     const before = value.slice(0, cut + 1);

@@ -44,13 +44,13 @@ public class SeedData implements ApplicationRunner {
         this.jdbc = jdbc;
     }
 
-    private record F(String name, String unit, double kcal, double protein, double carbs, double fat, double fiber, String aliases) {}
+    record F(String name, String unit, double kcal, double protein, double carbs, double fat, double fiber, String aliases) {}
 
     private static F f(String name, String unit, double kcal, double p, double c, double fat, double fi, String aliases) {
         return new F(name, unit, kcal, p, c, fat, fi, aliases);
     }
 
-    private static final List<F> CATALOG = List.of(
+    static final List<F> CATALOG = List.of(
         //  name                          unit                     kcal   prot  carb   fat  fiber  aliases
         // --- morning drinks, seeds & nuts
         f("Coriander seed water",       "glass",                   1.4,  0.1,  0.2,  0.0,  0.1, "dhaniya water, dhania water, coriander water, dhaniya seed water"),
@@ -630,7 +630,7 @@ public class SeedData implements ApplicationRunner {
         f("Dairy Milk Fruit n Nut"          , "bar (36 g)"        ,  185,   3.0,  20.0,  10.0,  1.0, "fruit n nut, cadbury fruit n nut"),
         f("Dairy Milk Crackle"              , "bar (36 g)"        ,  190,   2.5,  22.0,  10.0,  0.5, "crackle"),
         f("Dairy Milk Roast Almond"         , "bar (36 g)"        ,  195,   3.2,  19.5,  11.5,  1.0, "roast almond"),
-        f("Cadbury 5 Star"                  , "bar (22 g)"        ,  105,   0.8,  15.0,   4.5,  0.0, "five star, fivestar, 5star"),
+        f("Cadbury 5 Star"                  , "bar (22 g)"        ,  105,   0.8,  15.0,   4.5,  0.0, "five star, fivestar, 5star, 5 star"),
         f("Cadbury Perk"                    , "bar (13 g)"        ,   65,   0.7,   8.5,   3.2,  0.2, "perk"),
         f("Cadbury Gems"                    , "pack (17.8 g)"     ,   85,   1.0,  12.5,   3.5,  0.0, "gems"),
         f("Cadbury Fuse"                    , "bar (25 g)"        ,  125,   2.5,  14.0,   6.5,  0.5, "fuse"),
