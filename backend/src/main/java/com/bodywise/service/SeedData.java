@@ -753,6 +753,7 @@ public class SeedData implements ApplicationRunner {
         f("Alfaham chicken (half)"          , "half chicken"      ,  700,  70.0,   6.0,  44.0,  1.0, "half alfaham, half al faham"),
         f("Alfaham chicken (full)"          , "full chicken"      , 1400, 140.0,  12.0,  88.0,  2.0, "full alfaham, full al faham"),
         f("Lebanese chicken wings"          , "piece"             ,   75,   6.0,   1.0,   5.0,  0.0, "lebanese wings, lebanese chicken wing, garlic lemon wings, toum wings, grilled wings"),
+        f("Lebanese big wing (mandi)"       , "piece (whole wing)",  190,  15.0,   1.5,  14.0,  0.0, "big lebanese wing, lebanese big wing, big lebanese chicken wing, mandi wing, big wing, whole wing, lebanese big chicken wing"),
         // --- Arabic breads & sides
         f("Kuboos"                          , "piece (60 g)"      ,  160,   5.5,  32.0,   1.0,  1.3, "khubz, khuboos, kubboos, arabic bread, arabic rotti, mandi rotti, pita bread, pita"),
         f("Kerala parotta"                  , "piece (70 g)"      ,  230,   4.5,  33.0,   9.0,  1.5, "parotta, porotta, malabar parotta, kerala porotta, coin parotta"),

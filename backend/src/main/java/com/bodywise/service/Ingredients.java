@@ -448,6 +448,7 @@ final class Ingredients {
         {"Alfaham chicken (half)", ""},
         {"Alfaham chicken (full)", ""},
         {"Lebanese chicken wings", ""},
+        {"Lebanese big wing (mandi)", ""},
         {"Kuboos", "Kuboos"},
         {"Kerala parotta", "Parotta"},
         {"Toum", ""},
