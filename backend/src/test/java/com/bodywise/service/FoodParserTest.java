@@ -66,4 +66,12 @@ class FoodParserTest {
         assertEquals(List.of("2.0 Cadbury 5 Star", "6.0 Momos (veg, steamed)", "1.0 Dal", "1.0 Cadbury 5 Star", "1.0 Chicken 65"), got);
         assertEquals("2 Cadbury 5 Star", parser.parse(1L, "2 Cadbury 5 Star").get(0).raw());
     }
+
+    @Test
+    void mandiOrdersReadAsTyped() {
+        List<String> got = parser.parse(1L, "half mandi, 1 chicken mandi, 6 lebanese wings, 2 kuboos, 1 mandi rotti, quarter shawaya, half shawaya, 2 tbsp toum, mutton mandi, kunafa").stream()
+                .map(p -> p.quantity() + " " + p.food().name + (p.approximate() ? " (approx)" : "")).toList();
+        assertEquals(List.of("1.0 Chicken mandi (half)", "1.0 Chicken mandi (quarter)", "6.0 Lebanese chicken wings", "2.0 Kuboos",
+                "1.0 Kuboos", "1.0 Lebanese shawaya", "1.0 Lebanese shawaya (half)", "2.0 Toum", "1.0 Mutton mandi", "1.0 Kunafa"), got);
+    }
 }

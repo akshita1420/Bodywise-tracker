@@ -734,7 +734,34 @@ public class SeedData implements ApplicationRunner {
         f("Manchow soup"                    , "bowl (250 ml)"     ,  130,   3.0,  15.0,   6.0,  2.0, "manchow, veg manchow soup"),
         f("Hot n sour soup"                 , "bowl (250 ml)"     ,  110,   4.0,  13.0,   4.0,  1.5, "hot and sour soup, hot sour soup, hot n sour"),
         f("Wonton soup"                     , "bowl (250 ml)"     ,  180,  10.0,  20.0,   6.0,  1.0, "wanton soup"),
-        f("Fried wontons"                   , "piece"             ,   60,   2.5,   5.0,   3.5,  0.2, "wonton, wontons, fried wonton, chicken wonton")
+        f("Fried wontons"                   , "piece"             ,   60,   2.5,   5.0,   3.5,  0.2, "wonton, wontons, fried wonton, chicken wonton"),
+        // --- mandi (Nahdi Mandi & Arabian places); a quarter plate is one person
+        f("Chicken mandi (quarter)"         , "plate"             ,  900,  50.0,  95.0,  34.0,  3.0, "mandi, chicken mandi, mandhi, chicken mandhi, quarter mandi, quarter chicken mandi, nahdi mandi, arabian mandi"),
+        f("Chicken mandi (half)"            , "plate (2 people)"  , 1750,  98.0, 185.0,  66.0,  6.0, "half mandi, half chicken mandi"),
+        f("Chicken mandi (full)"            , "plate (4 people)"  , 3400, 190.0, 360.0, 130.0, 12.0, "full mandi, full chicken mandi, family mandi"),
+        f("Mutton mandi"                    , "plate (1 piece)"   , 1000,  45.0,  95.0,  48.0,  3.0, "lamb mandi, mutton mandhi, lamb mandhi, gosht mandi"),
+        f("Fish mandi"                      , "plate"             ,  800,  45.0,  95.0,  25.0,  3.0, "fish mandhi"),
+        f("Alfaham mandi"                   , "plate (quarter)"   ,  950,  52.0,  95.0,  38.0,  3.0, "al faham mandi, alfaham chicken mandi, grilled chicken mandi"),
+        f("Peri peri mandi"                 , "plate (quarter)"   ,  950,  50.0,  96.0,  38.0,  3.0, "peri peri chicken mandi"),
+        f("Mandi rice"                      , "plate (300 g)"     ,  520,   9.0,  90.0,  13.0,  2.0, "mandhi rice, mandi rice only"),
+        f("Chicken kabsa"                   , "plate"             ,  850,  45.0,  95.0,  30.0,  3.0, "kabsa, kabsa rice, majboos, chicken majboos"),
+        // --- shawaya & grills
+        f("Lebanese shawaya"                , "quarter"           ,  330,  33.0,   3.0,  21.0,  0.5, "shawaya, shawaya chicken, lebanese shawaya chicken, lebanese grilled chicken, quarter shawaya"),
+        f("Lebanese shawaya (half)"         , "half chicken"      ,  660,  66.0,   6.0,  42.0,  1.0, "half shawaya, half lebanese shawaya"),
+        f("Lebanese shawaya (full)"         , "full chicken"      , 1320, 132.0,  12.0,  84.0,  2.0, "full shawaya, full lebanese shawaya"),
+        f("Masala shawaya"                  , "quarter"           ,  350,  33.0,   5.0,  22.0,  1.0, "masala shawaya chicken, spicy shawaya"),
+        f("Alfaham chicken (half)"          , "half chicken"      ,  700,  70.0,   6.0,  44.0,  1.0, "half alfaham, half al faham"),
+        f("Alfaham chicken (full)"          , "full chicken"      , 1400, 140.0,  12.0,  88.0,  2.0, "full alfaham, full al faham"),
+        f("Lebanese chicken wings"          , "piece"             ,   75,   6.0,   1.0,   5.0,  0.0, "lebanese wings, lebanese chicken wing, garlic lemon wings, toum wings, grilled wings"),
+        // --- Arabic breads & sides
+        f("Kuboos"                          , "piece (60 g)"      ,  160,   5.5,  32.0,   1.0,  1.3, "khubz, khuboos, kubboos, arabic bread, arabic rotti, mandi rotti, pita bread, pita"),
+        f("Kerala parotta"                  , "piece (70 g)"      ,  230,   4.5,  33.0,   9.0,  1.5, "parotta, porotta, malabar parotta, kerala porotta, coin parotta"),
+        f("Toum"                            , "tbsp (15 g)"       ,  100,   0.1,   0.5,  11.0,  0.0, "garlic sauce, garlic mayo, mandi mayo, arabic mayo"),
+        f("Mandi chutney"                   , "tbsp (15 g)"       ,   10,   0.3,   2.0,   0.1,  0.4, "dakkus, mandi salan, tomato chutney mandi"),
+        f("Fattoush"                        , "bowl (150 g)"      ,  160,   3.0,  15.0,  10.0,  3.0, "fattoush salad, lebanese salad"),
+        f("Kunafa"                          , "piece (100 g)"     ,  380,   6.0,  40.0,  22.0,  1.0, "kunafeh, knafeh, kunafa cheese"),
+        f("Baklava"                         , "piece (30 g)"      ,  130,   2.0,  14.0,   7.5,  0.6, "baklawa"),
+        f("Sulaimani tea"                   , "cup"               ,   40,   0.0,  10.0,   0.0,  0.0, "sulaimani, suleimani, suleimani chai, black lemon tea")
     );
 
     @Override
