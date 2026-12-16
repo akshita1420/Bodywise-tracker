@@ -74,4 +74,12 @@ class FoodParserTest {
         assertEquals(List.of("1.0 Mandi rice", "3.0 Lebanese big wing (mandi)", "1.0 Chicken mandi (half)", "1.0 Chicken mandi (quarter)", "6.0 Lebanese chicken wings", "2.0 Kuboos",
                 "1.0 Kuboos", "1.0 Lebanese shawaya", "1.0 Lebanese shawaya (half)", "2.0 Toum", "1.0 Mutton mandi", "1.0 Kunafa"), got);
     }
+
+    @Test
+    void boiledChanaAndLegumesReadAsTyped() {
+        List<String> got = parser.parse(1L, "boiled chana, 150 g boiled chana, chana chaat, 2 bowls sundal, boiled peanuts, boiled moong, kabuli chana, roasted chana, lobia, hurali, chana sprouts, ghugni, kala chana curry").stream()
+                .map(p -> p.quantity() + " " + p.food().name + (p.approximate() ? " (approx)" : "")).toList();
+        assertEquals(List.of("1.0 Boiled kala chana", "1.5 Boiled kala chana", "1.0 Kala chana chaat", "2.0 Chana sundal", "1.0 Boiled peanuts", "1.0 Boiled green moong",
+                "1.0 Boiled chickpeas", "1.0 Roasted chana", "1.0 Boiled lobia", "1.0 Boiled horse gram", "1.0 Sprouted kala chana", "1.0 Ghugni", "1.0 Kala chana curry"), got);
+    }
 }
