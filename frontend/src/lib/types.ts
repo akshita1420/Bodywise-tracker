@@ -255,6 +255,8 @@ export interface Exercise {
   name: string;
   kind: "STRENGTH" | "TIME";
   met: number;
+  /** Other names people type, comma separated. */
+  aliases?: string;
 }
 
 export interface GymEntry {

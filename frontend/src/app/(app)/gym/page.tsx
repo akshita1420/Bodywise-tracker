@@ -162,12 +162,15 @@ function AddExercise({ date, day, catalog, onAdded }: { date: string; day: GymDa
 
   const [group, setGroup] = useState("All");
   const groups = useMemo(() => ["All", ...Array.from(new Set(catalog.map((c) => c.group)))], [catalog]);
-  const match = catalog.find((c) => c.name.toLowerCase() === name.trim().toLowerCase());
+  const typed = name.trim().toLowerCase();
+  const match =
+    catalog.find((c) => c.name.toLowerCase() === typed) ??
+    catalog.find((c) => (c.aliases ?? "").split(",").some((x) => x.trim().toLowerCase() === typed && typed !== ""));
   /** Typing searches every group (each word must appear); otherwise show the chosen group. */
   const suggestions = useMemo(() => {
     const words = name.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return catalog.filter((c) => {
-      const hay = `${c.name} ${c.group} ${c.tip}`.toLowerCase();
+      const hay = `${c.name} ${c.group} ${c.tip} ${c.aliases ?? ""} ${c.group === "Abs" ? "abdomen abdominal stomach belly core" : ""}`.toLowerCase();
       if (words.length) return words.every((w) => hay.includes(w));
       return group === "All" || c.group === group;
     });
