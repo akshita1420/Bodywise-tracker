@@ -57,6 +57,7 @@ final class Ingredients {
         {"Plain dosa", "Idli/dosa batter, Oil"},
         {"Masala dosa", "Idli/dosa batter, Potato, Onion, Curry leaves, Mustard seeds, Turmeric, Oil"},
         {"Ragi dosa", "Ragi flour, Rice flour, Onion, Oil"},
+        {"Ragi masala dosa", "Ragi flour, Rice flour, Potato, Onion, Curry leaves, Mustard seeds, Turmeric, Oil"},
         {"Uttapam", "Idli/dosa batter, Onion, Tomato, Capsicum, Oil"},
         {"Sambar", "Toor dal, Drumstick, Tomato, Onion, Tamarind, Sambar powder, Curry leaves, Mustard seeds, Oil"},
         {"Coconut chutney", "Fresh coconut, Roasted chana dal, Green chilli, Curry leaves, Mustard seeds"},

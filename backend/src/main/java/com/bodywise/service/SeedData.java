@@ -107,6 +107,7 @@ public class SeedData implements ApplicationRunner {
         f("Plain dosa",                 "piece",                 133,    3.0, 22.0,  3.7,  1.0, "dosa, sada dosa"),
         f("Masala dosa",                "piece",                 300,    6.0, 40.0, 12.0,  3.0, ""),
         f("Ragi dosa",                  "piece",                 120,    3.0, 22.0,  2.5,  3.0, "nachni dosa"),
+        f("Ragi masala dosa",           "piece",                 250,    5.0, 38.0,  9.0,  5.0, "ragi masal dosa, ragi masale dose, ragi masala dose, nachni masala dosa, ragi masale dosa"),
         f("Uttapam",                    "piece",                 180,    5.0, 30.0,  4.0,  2.5, "uthappam"),
         f("Sambar",                     "bowl (150 g)",          130,    6.0, 18.0,  4.0,  5.0, "sambhar, huli, udupi sambar"),
         f("Coconut chutney",            "tbsp (15 g)",            35,    0.4,  1.5,  3.0,  0.8, "nariyal chutney"),

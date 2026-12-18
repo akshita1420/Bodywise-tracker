@@ -43,5 +43,8 @@ class GymServiceTest {
         assertEquals("Alternate V-ups", GymService.find("alternate v ups").name());
         assertEquals("V-ups", GymService.find("v ups").name());
         assertEquals("Leg raises", GymService.find("leg raise").name());
+        assertEquals("Barbell shoulder press", GymService.find("military press").name());
+        assertEquals("Dumbbell shoulder press", GymService.find("shoulder press").name());
+        assertEquals("Plate front raise", GymService.find("disc front raise").name());
     }
 }
